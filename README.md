@@ -61,7 +61,7 @@
   - [IP が違うとこんなエラーが出る](#ip-が違うとこんなエラーが出る)
   - [Fast API– マルチポート](#fast-api-マルチポート)
   - [Fast API– get (取得)](#fast-api-get-取得)
-  - [Fast API– get/post/put/post/delete](#fast-api-getpostputpostdelete)
+  - [Fast API– get/post/put/delete](#fast-api-getpostputdelete)
   - [dict 以外の返し方](#dict-以外の返し方)
   - [応答の返し方](#応答の返し方)
   - [OAuth2 と パラメータ渡し](#oauth2-と-パラメータ渡し)
@@ -76,7 +76,7 @@
     - [CORS(クロスオリジンリソース共有)ポリシー 対策](#corsクロスオリジンリソース共有ポリシー-対策)
     - [動作確認(単純)](#動作確認単純)
     - [動作確認(OAuth2 認証ほかもろもろ)](#動作確認oauth2-認証ほかもろもろ)
-  - [Fast-API で SSH (HTTPs)を実装する(生バージョン)](#fast-api-で-ssh-httpsを実装する生バージョン)
+  - [Flutter から FastAPI を HTTP で呼び出す(生バージョン)](#flutter-から-fastapi-を-http-で呼び出す生バージョン)
     - [pubspec.yaml にhttp... を追加](#pubspecyaml-にhttp-を追加)
     - [参考：pubspec.yaml をもっと簡単に](#参考pubspecyaml-をもっと簡単に)
     - [http... を実装](#http-を実装)
@@ -116,7 +116,7 @@
   - [今の時刻を取得する](#今の時刻を取得する)
   - [定期的に処理を実行する](#定期的に処理を実行する)
 - [雑に 3Dグラフを作る](#雑に-3dグラフを作る)
-  - [pushudName で引数を付けて渡す](#pushudname-で引数を付けて渡す)
+  - [pushNamed で引数を付けて渡す](#pushnamed-で引数を付けて渡す)
   - [2D も一緒にやろう](#2d-も一緒にやろう)
   - [みんな大好きラムダ式](#みんな大好きラムダ式)
 - [Flutter の画像まわり](#flutter-の画像まわり)
@@ -129,7 +129,7 @@
   - [ダイクストラ法による経路選択](#ダイクストラ法による経路選択)
     - [アルゴリズムについて](#アルゴリズムについて)
     - [スライダー](#スライダー)
-  - [NovelAI REST API を Fluuter で画像表示](#novelai-rest-api-を-fluuter-で画像表示)
+- [NovelAI REST API を Flutter で画像表示](#novelai-rest-api-を-flutter-で画像表示)
 
 
 
@@ -153,7 +153,7 @@
 
 - もともとは Flutter は iOS/Android アプリのGUIを作図するときに使うもの
 - そのためソフト開発者として潰しが利く
-  - 移植が用意 ＆ 別プロジェクトからの要因取得が容易
+  - 移植が容易 ＆ 別プロジェクトからの要員取得が容易
 - もちろん web でも使用することができる
   - Flutter on the web ではDartのJavaScript変換機能を使うのと同時に、
     同じWidgetであればiOS/Android・Webどちらでも同じUIになるよう
@@ -171,7 +171,6 @@
 ### インストール(Linux)
 
 ```shell
-t-ando@t-ando2:~/work/flutter$ t-ando@t-ando2:~/work/flutter/hello_world$ flutter upgrade
 t-ando@t-ando2:~/work/flutter$ git clone https://github.com/flutter/flutter
 t-ando@t-ando2:~/work/flutter$ mv flutter $HOME/.local/
 ```
@@ -183,7 +182,7 @@ if [ -d "$HOME/.local/flutter/bin" ] ; then
 fi
 ```
 
-- パスを通るので継続して以下実行
+- パスが通るので継続して以下実行
 ```shell
 t-ando@t-ando2:~/work/flutter$ flutter upgrade
 t-ando@t-ando2:~/work/flutter$ flutter config --enable-web
@@ -199,7 +198,7 @@ t-ando@t-ando2:~/work/flutter$
 ## Hello world
 
 ### hello world -- Linux でのサーバ起動
-- ホスト名まで指定しないと(localhost 指定だと)IPv6の ::1 だけ開いてIPv6でつながらない
+- ホスト名まで指定しないと(localhost 指定だと)IPv6の ::1 だけ開いてIPv4でつながらない
 
 ```shell
 t-ando@t-ando2:~/work/flutter/hello_world$ flutter run -d web-server --web-hostname 192.168.1.2 --web-port 42461
@@ -236,7 +235,7 @@ t-ando@t-ando2:~/work/flutter/hello_world/lib$ kill -KILL 50558
 
 ### hello world -- Windows での Chrome 指定しての起動
 
-- Edge なども指定できるが Visual studio のインストールが必要だと思われる
+- Edge なども指定できる (--device-id edge)
   - 動作中のコンソールに対して r ボタンを押すとホットリロードが掛かるので
   - 開発するときはこちらを使うと早く作業ができる
 ```shell
@@ -261,14 +260,14 @@ void main() {
 
 ### hello world -- Windows でのデスクトップ起動
 
-- まずデスクトップ用にビルドできるように --platforms に web を追加して環境構築する
+- まずデスクトップ用にビルドできるように --platforms に windows を追加して環境構築する
 ```shell
  $ flutter create --template=app --platforms web,windows --org github.com -i swift -a java --description "Network login project." --project-name network_login ./network_login
 ```
 
-- *.exe ファイルを作成する場合は以下の用にリリース指定を付ける
+- *.exe ファイルを作成する場合は以下のようにリリース指定を付ける
   - windows用にビルドして実行できるが
-    Visual studio が必要なので企業では購入しないと使えません
+    Visual Studio が必要なので企業では購入しないと使えません
   - できたバイナリは build\windows\runner\Release にあります
 ```shell
  $ flutter build windows --release
@@ -302,7 +301,7 @@ var image = {
 };
 ```
 
-- 数式として ? 表記が Java のように使えます
+- 式として ? 表記(三項演算子)が Java のように使えます
   - 知らないとウィジェットを build() するときにすごくメンドクサイことになる場合がある
 ```dart
 var visibility = isPublic ? 'public' : 'private';
@@ -319,18 +318,18 @@ var visibility = isPublic ? 'public' : 'private';
 
 - だんだん複雑になる変数周り
 ```dart
-var name = 'Bob’;
-Object name = 'Bob’;
-String name = 'Bob’;
+var name = 'Bob';
+Object name = 'Bob';
+String name = 'Bob';
 
-String? name  // null を許容する
-String name   // null を許容しない
+String? name;  // null を許容する
+String name;   // null を許容しない
 
-List<dynamic> list = nulll
-list?.add(3)  // null だったら代入しない
+List<dynamic>? list = null;
+list?.add(3);  // null だったら呼び出さない
 
 if (p is Person) { // instance of 相当
-    print(p.firstName) // auto-cast してくれる
+    print(p.firstName); // auto-cast してくれる
 }
 
 const bar = 1000000; // Unit of pressure (dynes/cm2)
@@ -338,10 +337,12 @@ const double atm = 1.01325 * bar; // Standard atmosphere
 
 var foo = const [];
 final bar = const [];
-const baz = []; // Equivalent to `const []`foo = [1, 2, 3];
+const baz = []; // Equivalent to `const []`
 
-foo = [1, 2, 3]; // finalなのでポインタを差し替えられない
-foo[0] = 2; // 中身は書き換えられるので変えられたくなかったら const を使う
+foo = [1, 2, 3]; // var なので差し替えられる
+foo[0] = 2; // 差し替え後は const ではないので中身も書き換えられる
+// bar = [1, 2, 3]; // final なので差し替えられない(コンパイルエラー)
+// final は差し替えを防ぐだけなので、中身も変えられたくなかったら const を使う
 ```
 
 
@@ -349,7 +350,7 @@ foo[0] = 2; // 中身は書き換えられるので変えられたくなかっ�
   - if, for, while が使える
   - for の中で in が使える
   - else は Java 式の "else if"
-  - python の is not は dart では is! になる
+  - python の not isinstance() は dart では is! になる
 
 ```dart
 if (year >= 2001) {
@@ -373,7 +374,7 @@ while (year < 2016) {
 
 - 関数コール系
   - 普通に関数もクラスもある
-  - 関数側は var が使えない
+  - 関数の戻り値の型に var は使えない
 
 ```dart
 int fibonacci(int n) {
@@ -415,16 +416,16 @@ flybyObjects.where((name) => name.contains('turn')).forEach(print);
 - まずは分かりやすく for を変更する
  - 変更前
 ```dart
-    List<Widget> myList = [];
-    for (var message in lines) {
-      myList.add(Text(message, textAlign: TextAlign.left));
-    }
+    List<Widget> myList = [];
+    for (var message in lines) {
+      myList.add(Text(message, textAlign: TextAlign.left));
+    }
 ```
  - 変更後
 ```dart
-    List<Widget> myList2 = lines
-        .map((message) => Text(message, textAlign: TextAlign.left))
-        .toList();
+    List<Widget> myList2 = lines
+        .map((message) => Text(message, textAlign: TextAlign.left))
+        .toList();
 ```
 
 
@@ -437,61 +438,61 @@ numbers.forEach((num) {
 ```
 - List/map()
 ```dart
-    var list = [1];
-    list.map((x) => x * 2).toList();
+    var list = [1];
+    list.map((x) => x * 2).toList();
 ```
 - Dict/map() その1
 ```dart
-    var map = {
-      "xxx": "xxx",
-    };
-    var list = map.entries.map((entry) => "${entry.key}:${entry.value}").toList();
+    var map = {
+      "xxx": "xxx",
+    };
+    var list = map.entries.map((entry) => "${entry.key}:${entry.value}").toList();
 ```
 
 - Dict/map() その2
 ```dart
-      target.forEach((key, value) {
-        createOneRow(index + 1, key + ":", Colors.lightGreen);
-        createData(myList, index + 2, value);
-      });
+      target.forEach((key, value) {
+        myList.add(createOneRow(index + 1, key + ":", Colors.lightGreen));
+        createData(myList, index + 2, value);
+      });
 ```
 
 
 - List/JavaのflatMap相当
-```
-    var list = [[1],[2,3],[4]];
-    var flatList = list.expand((x)=>x).toList();
+```dart
+    var list = [[1],[2,3],[4]];
+    var flatList = list.expand((x)=>x).toList();
 ```
 
 ## みんな大好きλ式＆ストリームと PythonのDictとList
 - Python っぽい Dict と List のような使い方と
 - Java っぽいみんな大好きλ式＆ストリームが混ざるとこうなる例
 ```dart
-  createOneRow(double index, String message, Color color) {
-    return Row(children: <Widget>[
-      Container(width: 16 * index, color: color),
-      Text(message, textAlign: TextAlign.left),
-    ]);
-  }
-  createData(List<Widget> myList, double index, var target) {
-    if (target is List) {
-      myList.add(createOneRow(index, "[", Colors.pink));
-      // ignore: avoid_function_literals_in_foreach_calls
-      target.forEach((element) {
-        createData(myList, index + 1, element);
-      });
-      myList.add(createOneRow(index, "],", Colors.pink));
-    } else if (target is Map) {
-      myList.add(createOneRow(index, "{", Colors.green));
-      target.forEach((key, value) {
-        createOneRow(index + 1, key + ":", Colors.lightGreen);
-        createData(myList, index + 2, value);
-      });
-      myList.add(createOneRow(index, "}", Colors.green));
-    } else {
-      myList.add(createOneRow(index, "$target,", Colors.blue));
-    }
-  }
+  createOneRow(double index, String message, Color color) {
+    return Row(children: <Widget>[
+      Container(width: 16 * index, color: color),
+      Text(message, textAlign: TextAlign.left),
+    ]);
+  }
+  createData(List<Widget> myList, double index, var target) {
+    if (target is List) {
+      myList.add(createOneRow(index, "[", Colors.pink));
+      // ignore: avoid_function_literals_in_foreach_calls
+      target.forEach((element) {
+        createData(myList, index + 1, element);
+      });
+      myList.add(createOneRow(index, "],", Colors.pink));
+    } else if (target is Map) {
+      myList.add(createOneRow(index, "{", Colors.green));
+      target.forEach((key, value) {
+        myList.add(createOneRow(index + 1, key + ":", Colors.lightGreen));
+        createData(myList, index + 2, value);
+      });
+      myList.add(createOneRow(index, "}", Colors.green));
+    } else {
+      myList.add(createOneRow(index, "$target,", Colors.blue));
+    }
+  }
 ```
 
 ## Dict から Json への変換またはその逆
@@ -499,21 +500,21 @@ numbers.forEach((num) {
 - dart:convert のimportが必要
 
 ```dart
-import 'dart:convert’;
+import 'dart:convert';
 
 
-  List<Widget> createData(var target) {
-    // var => json文字列
-    final text = const JsonEncoder.withIndent('    ').convert(target);
-    // json文字列 => var 逆方向
-    // final map2 = convert.json.decode(text);
-    LineSplitter ls = const LineSplitter();
-    List<String> lines = ls.convert(text);
-    List<Widget> myList2 = lines
-        .map((message) => Text(message, textAlign: TextAlign.left))
-        .toList();
-    return myList2;
-  }
+  List<Widget> createData(var target) {
+    // var => json文字列
+    final text = const JsonEncoder.withIndent('    ').convert(target);
+    // json文字列 => var 逆方向
+    // final map2 = json.decode(text);
+    LineSplitter ls = const LineSplitter();
+    List<String> lines = ls.convert(text);
+    List<Widget> myList2 = lines
+        .map((message) => Text(message, textAlign: TextAlign.left))
+        .toList();
+    return myList2;
+  }
 ```
 
 ## Dart – import
@@ -541,7 +542,7 @@ dependencies:
 ```
 
 - 自分で作った package を追加する場合は以下も必要になる
-  - pubspec.yaml の package 名の次に path: 追記する
+  - pubspec.yaml の package 名の次に path: を追記する
     - これで import 'package:xxxx/test.dart'; といった書き方ができる
   - flutter pub upgrade を実施する
 
@@ -619,24 +620,24 @@ class Rectangle {
   // ゲッター：rightのパラメータを参照できる。（実態はleft+widthの計算結果を返す）
   int get right => left + width;
   // セッター：パラメータを代入時にleftを計算する
-  set right(num value) => left = value - width;
+  set right(int value) => left = value - width;
   int get bottom => top + height;
-  set bottom(num value) => top = value - height;
+  set bottom(int value) => top = value - height;
 }
 ```
 
 ```dart
 class OneAccountData {
-  String _name = "admin";
-  String _commuinity = "****";
+  String _name = "admin";
+  String _community = "****";
   set name(s) {
-    _name = s;
-  }
+    _name = s;
+  }
   String get name => _name;
-  set commuinity(String s) {
-    _commuinity = s;
-  }
-  String get commuinity => _commuinity;
+  set community(String s) {
+    _community = s;
+  }
+  String get community => _community;
 }
 
 // setter への書き込み
@@ -657,11 +658,11 @@ class Orbiter extends Spacecraft {
 }
 ```
 
-- 多重継承は minix を使う。
+- 多重継承は mixin を使う。
   - Java の interface に実装がついているようなもの。
   - with 以降はカンマで切って複数並べられるのもJava と一緒
 
-- mix側
+- mixin側
 ```dart
 mixin Piloted {
   int astronauts = 1;
@@ -671,7 +672,7 @@ mixin Piloted {
   }
 }
 ```
--mixされる側
+- mixinされる側
 ```dart
 class PilotedCraft extends Spacecraft with Piloted {
   // ···
@@ -700,14 +701,14 @@ abstract class Describable {
 
 ## Dart – Async
 
-- Async は Java にはない非同期処理です
+- async / await は Java にはない非同期処理の構文です
 - 非同期処理でかかれるのはこちら
 ```dart
 import 'dart:io';
 
 Future<String> pickAllDocuments() {
   //
-  // long log time ago.
+  // long long time ago.
   //
   return Future<String>.value("aaa");
 }
@@ -796,17 +797,17 @@ main() {
   // var sb = StringBuffer();
   // sb.write('Use a StringBuffer for ');
   // sb.writeAll(['efficient', 'string', 'creation'], ' ');
-  // var fullString = sb.toString();
-  // print(fullString);
+  // sb.toString(); // カスケードでは戻り値が捨てられるので fullString は StringBuffer のまま
+  // print(sb);
 }
 ```
 ## Dart -- Widget
 
 - 画面を構成する部品のことを Widget といいます
-- Widget に Widget を階層化していくとこでどんどん複雑な Widget ができあがります
+- Widget に Widget を階層化していくことでどんどん複雑な Widget ができあがります
 - Widget に階層化していくものは Widget だけではなく route や Provider などがあります
 
-- 基本的なサンプルは Flutter をインストールしたフォルダの flutter/examples/  配下にいます
+- 基本的なサンプルは Flutter をインストールしたフォルダの flutter/examples/  配下にあります
 - さらに追加が以下で取ってこれます
 ```
 git clone --filter=blob:none https://github.com/flutter/samples.git
@@ -817,17 +818,17 @@ git clone --filter=blob:none https://github.com/flutter/samples.git
 
 ## Dart – hello_world
 
-- 最も簡単な hell world の例
+- 最も簡単な hello world の例
 
 - まずは環境を作ります
 ```shell
-  $ flutter create --template=app --platforms web --org github.com --project-name hello_wold -i swift -a java --description "Hello wold project." hello_world
+  $ flutter create --template=app --platforms web --org github.com --project-name hello_world -i swift -a java --description "Hello world project." hello_world
   $ cd hello_world
   $ flutter run
 ```
 
 - そこから ./lib/main.dart をとっぱらって以下に書き換えます
-  - さらに最小にするために const は外せますが VSCode が付けろ言ってきます
+  - さらに最小にするために const は外せますが VSCode が付けろと言ってきます
 
 ```dart
 import 'package:flutter/material.dart';
@@ -883,14 +884,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text("hello wold");
+    return const Text("hello world");
   }
 }
 ```
 
 - これを以下のファイルに分割します
   - [./lib/main.dart](./separate/lib/main.dart) -- もともとのファイル
-  - [./lib/src/MyApp.dart](./separate/lib/src/my_app.dart) -- 新しく作った MyApp のファイル
+  - [./lib/src/my_app.dart](./separate/lib/src/my_app.dart) -- 新しく作った MyApp のファイル
 
 - これをするときは main.dart から my_app.dart を呼ぶために import が必要になります
 ```dart
@@ -902,9 +903,9 @@ import 'src/my_app.dart';
 ## Dart – 変数の受け渡し
 
 - Widget の上下間、左右間でデータを受け渡すには Provider を使います
-  - 最初に 
-  - 次にProvider に投入するデータを作ります
-  - このデータ用クラスは ChangeNotifier を継承します
+  - 最初に flutter pub add provider でパッケージを追加します
+  - 次に Provider に投入するデータを作ります
+  - このデータ用クラスは ChangeNotifier を with でミックスインします
   - ChangeNotifier は notifyListeners() を持っています。
     - データに変化があったらこのメソッドを呼びます
   - getter と setter は Java 屋だとめんくらうと思います
@@ -946,7 +947,7 @@ void main() {
 }
 ```
 
-- データの受けたし方はこんな感じです
+- データの受け渡し方はこんな感じです
 ```dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -1023,7 +1024,7 @@ import 'package:flutter/material.dart';
 void main() {
   runApp(MaterialApp(initialRoute: "/", routes: {
     "/": (BuildContext context) => const MyApp(),
-    "/next": (BuildContext context) => const MyApp(),
+    "/next": (BuildContext context) => const MyAppNext(),
   }));
 }
 
@@ -1058,7 +1059,7 @@ class MyAppNext extends StatelessWidget {
 
 ## Dart – 画面遷移とデータの受け渡しの組み合わせ
 
-- こんな風にルーティング情報も可変にしてデータ受けたしすれば変更箇所を減らせる
+- こんな風にルーティング情報も可変にしてデータを受け渡しすれば変更箇所を減らせる
 ```dart
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -1124,10 +1125,10 @@ class MyAppNext extends StatelessWidget {
 
 ## Dart - Alert Dialog
 
-- 呼び出し側 -- ボタンが呼ばれたときに差し込む
+- 呼び出し側 -- ボタンが押されたときに差し込む
 ```dart
                   if (!isOkAccount(
-                      oneAccountData.name, oneAccountData.commuinity)) {
+                      oneAccountData.name, oneAccountData.community)) {
                     showDialog<void>(
                         context: context,
                         builder: (_) {
@@ -1141,22 +1142,22 @@ class MyAppNext extends StatelessWidget {
 - 呼び出し先 -- 実際にダイアログを形成するところ
 ```dart
 class LoginNgDialog extends StatelessWidget {
-  const LoginNgDialog({Key? key}) : super(key: key);
-  @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('Login failed'),
-      content: const Text('Please input collect data'),
-      actions: <Widget>[
-        GestureDetector(
-          child: const Text('OK'),
-          onTap: () {
-            Navigator.of(context).pop();
-          },
-        )
-      ],
-    );
-  }
+  const LoginNgDialog({Key? key}) : super(key: key);
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Login failed'),
+      content: const Text('Please input correct data'),
+      actions: <Widget>[
+        GestureDetector(
+          child: const Text('OK'),
+          onTap: () {
+            Navigator.of(context).pop();
+          },
+        )
+      ],
+    );
+  }
 }
 ```
 
@@ -1165,35 +1166,34 @@ class LoginNgDialog extends StatelessWidget {
 - list 型の for の回し方の部分にλ式＆ストリームを使っています
 - またスクロール用にSingleChildScrollView()を使うくらいがポイントです
 ```
-  static var paramList = [
-    {"title": MyDictWidget.title, "name": MyDictWidget.name},
+  static var paramList = [
+    {"title": MyDictWidget.title, "name": MyDictWidget.name},
     ……中略……
-  ];
-  @override
-  Widget build(BuildContext context) {
-    List<Widget> buttonList = [];
-    var buttonList = paramList
-        .map((x) => GestureDetector(
-              onTap: () {
-                Navigator.of(context).pushNamed(x["name"]!);
-              },
-              child: Text(x["title"]!, textAlign: TextAlign.left),
-            ))
-        .toList();
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text("TopPage"),
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back_ios),
-        ),
-      ),
-      body: SingleChildScrollView(
-          child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: buttonList)),
-    );
-  }
+  ];
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> buttonList = paramList
+        .map((x) => GestureDetector(
+              onTap: () {
+                Navigator.of(context).pushNamed(x["name"]!);
+              },
+              child: Text(x["title"]!, textAlign: TextAlign.left),
+            ))
+        .toList();
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("TopPage"),
+        leading: IconButton(
+          onPressed: () => Navigator.of(context).pop(),
+          icon: const Icon(Icons.arrow_back_ios),
+        ),
+      ),
+      body: SingleChildScrollView(
+          child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: buttonList)),
+    );
+  }
 ```
 
 ## テーブル表示
@@ -1203,84 +1203,84 @@ class LoginNgDialog extends StatelessWidget {
   dictだったりするので調整するコードを書いていく
 - そのサンプルデータがこちら
 ```dart
-  static List<String> column = ["No", "Data1", "Data2"];
-  static List dataList = [
-    [1, 2, 3],
-    [2, "AAA", "bbb"],
-    {
-      "No": "No",
-      "Data1": {"work": "xxx"},
-      "Data2": [3, 4, 5]
-    },
-    ["string", 2],
-    99
-  ];
+  static List<String> column = ["No", "Data1", "Data2"];
+  static List dataList = [
+    [1, 2, 3],
+    [2, "AAA", "bbb"],
+    {
+      "No": "No",
+      "Data1": {"work": "xxx"},
+      "Data2": [3, 4, 5]
+    },
+    ["string", 2],
+    99
+  ];
 ```
 
 - table側はこんな感じ
 - 中身のrowは別途作る
 ```dart
-  @override
-  Widget build(BuildContext context) {
-    final RootData rootData = Provider.of<RootData>(context, listen: true);
-    final String ans = "$title/${rootData.name}/${rootData.commuinity}";
-    List<TableRow> rowList = [];
-    rowList.add(TableRow(children: column.map((e) => Text(e)).toList()));
-    for (var data in dataList) {
-      rowList.add(TableRow(children: createTableRow(column, data)));
-    }
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(ans),
-        leading: IconButton(
-          onPressed: () => Navigator.of(context).pop(),
-          icon: const Icon(Icons.arrow_back_ios),
-        ),
-      ),
-      body: SingleChildScrollView(child: Table(children: rowList)),
-    );
-  }
+  @override
+  Widget build(BuildContext context) {
+    final RootData rootData = Provider.of<RootData>(context, listen: true);
+    final String ans = "$title/${rootData.name}/${rootData.community}";
+    List<TableRow> rowList = [];
+    rowList.add(TableRow(children: column.map((e) => Text(e)).toList()));
+    for (var data in dataList) {
+      rowList.add(TableRow(children: createTableRow(column, data)));
+    }
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(ans),
+        leading: IconButton(
+          onPressed: () => Navigator.of(context).pop(),
+          icon: const Icon(Icons.arrow_back_ios),
+        ),
+      ),
+      body: SingleChildScrollView(child: Table(children: rowList)),
+    );
+  }
 ```
 
-- teble作ってrow をつくるのでそのrow側。
+- table を作って row をつくるのでそのrow側。
   - アイテムが文字や数字でなかったらJsonで無理やり文字にする
   - テーブルのカラム数が一定値以下なら継ぎ足しが必要
 ```dart
-  Text createVarToText(var data) {
-    return Text(const JsonEncoder().convert(data));
-  }
-  List<Widget> createTableRow(List<String> column, var data) {
-    List<Widget>? target = [];
-    if (data is List) {
-      int index = 0;
-      for (var oneData in data) {
-        target.add(createVarToText(oneData));
-        index++;
-        if (column.length <= index) {
-          break;
-        }
-      }
-      for (index; index < column.length; index++) {
-        target.add(const Text("--"));
-      }
-    } else if (data is Map) {
-      target = List.generate(column.length, (index) => const Text("--"));
-      data.forEach((key, value) {
-        target?[column.indexOf(key)] = createVarToText(value);
-      });
-    } else {
-      target.add(createVarToText(data.toString()));
-      for (int index = 1; index < column.length; index++) {
-        target.add(const Text("--"));
-      }
-    }
-    return target;
-  }
+  Text createVarToText(var data) {
+    return Text(const JsonEncoder().convert(data));
+  }
+  List<Widget> createTableRow(List<String> column, var data) {
+    List<Widget>? target = [];
+    if (data is List) {
+      int index = 0;
+      for (var oneData in data) {
+        target.add(createVarToText(oneData));
+        index++;
+        if (column.length <= index) {
+          break;
+        }
+      }
+      for (index; index < column.length; index++) {
+        target.add(const Text("--"));
+      }
+    } else if (data is Map) {
+      target = List.generate(column.length, (index) => const Text("--"));
+      data.forEach((key, value) {
+        target?[column.indexOf(key)] = createVarToText(value);
+      });
+    } else {
+      target.add(createVarToText(data.toString()));
+      for (int index = 1; index < column.length; index++) {
+        target.add(const Text("--"));
+      }
+    }
+    return target;
+  }
 ```
 
 ## テキスト入力関連
 
-- TextFiled を使います
+- TextField を使います
   - はまるとしたら以下くらいでしょう
 
 - こちら複数行指定
@@ -1306,33 +1306,35 @@ class LoginNgDialog extends StatelessWidget {
 
 - データの保存はこんな感じ
   - android なら内部データとして保存される
-  - Web はメモリに保存している。保存してもwebを落とせば消える。
+  - Web はブラウザの localStorage に保存される。ブラウザを閉じても残る。
+    - ただし flutter run で起動した Chrome は一時プロファイルなので、終了すると消える。
   - デスクトップがどこに保存するかは確かめていない。
-  - ファイルへの出力するなら他の枠組みが必要だが、
+  - ファイルへ出力するなら他の枠組みが必要だが、
     さすがにプラットフォーム毎に違う状況
   - いっそネットワークでサーバにデータ転送するのが現実的か
   - map や list はJSON化すればなんでも放り込める
 ```dart
 class LocalStorageManagementService {
-  static const String localStorageKey = "network_login_key";
-  static Object? getLocalStrageJson() {
-    return const JsonEncoder().convert(getLocalStorage());
-  }
-  static void setLocalStrageJson(var message) {
-    setLocalStorage(jsonEncode(message));
-  }
-  static Future<void> setLocalStorage(String value) async {
-    final localStorage = await SharedPreferences.getInstance();
-    localStorage.setString(localStorageKey, value);
-  }
-  static Future<String?> getLocalStorage() async {
-    final localStorage = await SharedPreferences.getInstance();
-    return localStorage.getString(localStorageKey);
-  }
-  static Future<void> removeLocalStorage() async {
-    final localStorage = await SharedPreferences.getInstance();
-    localStorage.remove(localStorageKey);
-  }
+  static const String localStorageKey = "network_login_key";
+  static Future<Object?> getLocalStorageJson() async {
+    final String? jsonText = await getLocalStorage();
+    return jsonText == null ? null : jsonDecode(jsonText);
+  }
+  static Future<void> setLocalStorageJson(var message) async {
+    await setLocalStorage(jsonEncode(message));
+  }
+  static Future<void> setLocalStorage(String value) async {
+    final localStorage = await SharedPreferences.getInstance();
+    await localStorage.setString(localStorageKey, value);
+  }
+  static Future<String?> getLocalStorage() async {
+    final localStorage = await SharedPreferences.getInstance();
+    return localStorage.getString(localStorageKey);
+  }
+  static Future<void> removeLocalStorage() async {
+    final localStorage = await SharedPreferences.getInstance();
+    await localStorage.remove(localStorageKey);
+  }
 }
 ```
 
@@ -1341,8 +1343,8 @@ class LocalStorageManagementService {
 
 - [テーブルの行の追加や削除、テーブルの行の選択](./table/lib/main.dart) のサンプルコードはこんな感じ
 - テーブルを作るところがポイントか？
-  - 選択が大変だったストリームで対抗した。
-  - for文だと rootData.index = index に nameList.length が入る
+  - 選択が大変だったのでストリームで対抗した。
+  - index を for文の外で宣言していると rootData.index = index に nameList.length が入る
 ```dart
     List<DataRow> rowList = List<DataRow>.generate(
         nameList.length,
@@ -1400,7 +1402,7 @@ class MyProcess {
   var process = await Process.start('ssh', ["xxx", "yyy", "zzz"]);
   process.stdout
       .transform(utf8.decoder)
-      .forEach((e) => {
+      .forEach((e) {
       print(e);
       message = message + e;
       if (message がy/n聞いてきたら) {
@@ -1430,8 +1432,8 @@ t-ando@t-ando2:~$ pip3 install "uvicorn[standard]"
 -  FastAPI で OAuth2とかで認証するなら以下も必要
 
 ```shell
-t-ando@t-ando2:~$ pip3 python-jose
-t-ando@t-ando2:~$ pip3 install "passlib[bcrypt]“
+t-ando@t-ando2:~$ pip3 install python-jose
+t-ando@t-ando2:~$ pip3 install "passlib[bcrypt]"
 t-ando@t-ando2:~$ pip install python-multipart
 ```
 
@@ -1488,12 +1490,12 @@ INFO:     Started reloader process [40649] using WatchFiles
 
 ## 見え方
 
-- APIの詳細をこんな感じで見えます
+- APIの詳細がこんな感じで見えます
   - http://192.168.1.2:3002/docs
   - http://192.168.1.2:3002/redoc
   - http://192.168.1.2:3002/openapi.json
 
-- hello world をこんな感じで見えます
+- hello world がこんな感じで見えます
   - http://192.168.1.2:3002/
 ![Fast API Hello World](./img/FastApiHellWorld.png)
 
@@ -1592,7 +1594,7 @@ D:\gitwork\Flutter\Flutter_Example\FastAPIHellWorld>
 ```
 
 
-## Fast API– get/post/put/post/delete
+## Fast API– get/post/put/delete
 
 - めんどくさいので全部乗せ
 
@@ -1727,7 +1729,7 @@ HTMLResponse -- HTML を返す
 
 ## 応答の返し方
 
-- response_model にクラス名を返す
+- response_model にクラス名を指定する
 
 ## OAuth2 と パラメータ渡し
 
@@ -1753,7 +1755,7 @@ async def read_users_me(item_id: int, item: Item, _: User = Depends(get_current_
 ###  openapi-generator のインストール
 
 #### Linux の場合
-- openapi-generator をインストールするため、まずは npm をインストールする
+- openapi-generator をインストールするため、まずは npm をインストールする
 - https://deb.nodesource.com/ に書かれたとおりに実行
 
 ```shell
@@ -1831,7 +1833,7 @@ with ApiClient(configuration) as api_client:
 
 
 - [実際に呼んでみたソースコード](./openapi/dart_impl/lib/main.dart)
-- 
+
 ```shell
 $ flutter create --template=app --platforms web --org github.com --project-name dart_impl -i swift -a java --description "OpenAPI call sample" dart_impl
 ```
@@ -1840,8 +1842,8 @@ $ flutter create --template=app --platforms web --org github.com --project-name 
 ```yaml
 dependencies:
   openapi:
-    path: ../dart
-```yaml
+    path: ../dart_client
+```
 
 - ――で、実際やってみるとバグ報告がでていますね…… 2023/11/11 時点
   - ワークアラウンドを向こうに書き込んでいますので修正されていなければそちらを使ってください
@@ -1911,7 +1913,7 @@ import 'package:openapi/api.dart' as openapi;
   - Flutter 側で XMLHttpRequest error が出る
 
 - 要は CORS(クロスオリジンリソース共有)ポリシーという問題を解決する
-- そのために FlatAPI 側にサーバアクセス権を通す必要がある
+- そのために FastAPI 側にサーバアクセス権を通す必要がある
 
 ```python
 from fastapi.middleware.cors import CORSMiddleware
@@ -1940,7 +1942,7 @@ flutter run --web-browser-flag "--disable-web-security" --device-id chrome
 ### 動作確認(単純)
 
 - まずは単純 get が動くことを確認する
-```python
+```dart
 import 'package:openapi/api.dart';
 
 Future<void> main() async {
@@ -1996,9 +1998,9 @@ Future<void> main() async {
 }
 ```
 
-## Fast-API で SSH (HTTPs)を実装する(生バージョン)
+## Flutter から FastAPI を HTTP で呼び出す(生バージョン)
 
-- openapi generateor は python版は動いたが dart/flutter版がうまく動かないので生で呼びます
+- openapi-generator は python版は動いたが dart/flutter版がうまく動かないので生で呼びます
 - たいしてコード生成が楽にもならなかったしな
 
 ### pubspec.yaml にhttp... を追加
@@ -2091,7 +2093,7 @@ curl --data @- -H "Content-Type: application/json" -X POST http://hoge.com
 - Docker 化ではまるとしたらせいぜい
   - ホスト名がわからなくなるとか
   - pip3 書き忘れて python のライブラリ抜けで立ち上がってこないとか、
-    - 立ち上がらなかったときにログを見たけどその味方が分からないとか、
+    - 立ち上がらなかったときにログを見たけどその見方が分からないとか、
   - ログインの方法が分からないとか
 - 調べりゃすぐでてくるでしょ？
 - ここはもっとニッチなものを書きたいよね。
@@ -2103,14 +2105,14 @@ curl --data @- -H "Content-Type: application/json" -X POST http://hoge.com
 - 最初のサンプルは最小二乗法による曲線を書くことをやります
 - 元ネタはここを参照しました
   - https://www.mk-mode.com/blog/2014/03/05/java-least-squares-method/
-  - ――が Java, C++, Ruby, Fotrun というラインナップでした
+  - ――が Java, C++, Ruby, Fortran というラインナップでした
   - Python と Dart を追加しましょう
 
 ## Python による最小二乗法の曲線を書く
 
 - [こんな感じです](./graphic/calc/calc.py)
   - 詳細はソースの方を見てください
-  - numpy ちゃんと使え言われるかもしれませんが dart移植前提コードなので許してください
+  - numpy をちゃんと使えと言われるかもしれませんが dart移植前提コードなので許してください
 
 ```python
 class LeastSquares():
@@ -2232,7 +2234,7 @@ class LeastSquares {
 
 - 作成したものはwebサーバにアップロードすれば公開できます
   - まず flutter 側で以下を実行します
-  - すると buid/web にアップロード用のファイルが置かれるので
+  - すると build/web にアップロード用のファイルが置かれるので
   - それをftpなりgitなりでアップロードしてください。
 
 ```
@@ -2300,7 +2302,7 @@ if __name__ == "__main__":
 ```
 
 - ここに Flutter で作ったファイルを置けば良いわけです。
-  - Fultter のフォルダで以下を実行すると
+  - Flutter のフォルダで以下を実行すると
   -  ./build/web 配下に flutter ビルド用のファイルが作成されるので
      このファイル群を 上記の ./web フォルダに置きます
 
@@ -2318,22 +2320,23 @@ $ flutter build web --base-href /web/
 - はい。それでは通信部分を作っていきましょう
 - FastAPI を使って RestAPI で通信するのは分かるのですが、問題は Flutter が FastAPI の IPアドレスと Layer4 port をどうやって知るかです
 
-![FastAPI と Flutter と通信する場合の問題点](./pythonweb/image2.png)
+![FastAPI と Flutter が通信する場合の問題点](./pythonweb/image2.png)
 
 - ここでは assets フォルダを作成して ip アドレス等が入ったファイルを置き、
 - FastAPI が起動したらその部分を書き換え Flutter 側でそのアドレスで呼び出すことを考えましょう
 
-- まずは assets とて設定ファイルを置く ./assets/ip.json を作ります
+- まずは assets として設定ファイルを置く ./assets/ip.json を作ります
 
 ```json
 {"url":"http://192.168.1.1:3001"}
 ```
 
-- まずは assets として使えるように pubspec.yaml を修正します
+- 次に assets として使えるように pubspec.yaml を修正します
 
 ```yaml
-assets:
-  - asstes/ip.json
+flutter:
+  assets:
+    - assets/ip.json
 ```
 
 - クライアント側で初期化時にURLを読み込ませます
@@ -2394,7 +2397,7 @@ def main():
   ![画面はこんな感じです](./graphic/graphic_client/sample.png)
 
 - こんな感じのグラフがぽちぽちするだけで作れます
-- もちろんサーバと接続して保存もでますし、逆もできます
+- もちろんサーバと接続して保存もできますし、逆もできます
 - 逆のサーバ側でデータを作ってクライアントに表示させることもやればできるでしょう
 - ソースコード関連
   - [クライアント側はこんな感じです](./graphic/graphic_client/lib)
@@ -2412,7 +2415,7 @@ def main():
 CustomPaint(painter: _MyCustomPainter(value)))
 ```
  - _MyCustomPainter では CustomPainter を extends します
- - value はデータ受け渡しのために独自作ったものです
+ - value はデータ受け渡しのために独自に作ったものです
 
 ```dart
 class _MyCustomPainter extends CustomPainter {
@@ -2422,7 +2425,7 @@ class _MyCustomPainter extends CustomPainter {
   }
 ```
 
- - _MyCustomPainter の中で以下の２つを override して絵を書いていきます
+ - _MyCustomPainter の中で以下の２つを override して絵を描いていきます
 
 ```dart
   @override
@@ -2441,7 +2444,7 @@ class _MyCustomPainter extends CustomPainter {
 
 - ジェスチャーを使用します
   - ついでのポイントとしては画面の大きさが小さいときは Expanded 等で囲って大きくする必要があることです 
-  - まず Wiget として以下のように記述します
+  - まず Widget として以下のように記述します
 ```dart
           Expanded(
               child: SizedBox(
@@ -2531,7 +2534,7 @@ realX = pow(10.0, realX / 10.0) as double;
 - まず paint オブジェクトで 塗りつぶしモードにします
 
 ```dart
- - paintX.style = PaintingStyle.fill;
+paintX.style = PaintingStyle.fill;
 ```
 
 - 次に多角形を描けば塗りつぶせます
@@ -2543,6 +2546,8 @@ realX = pow(10.0, realX / 10.0) as double;
         double boxNewY = getRealYToBoxY(plotListY[i]);
         path.lineTo(boxNewX, boxNewY);
       }
+      path.close();
+      canvas.drawPath(path, paintX);
 ```
 
 ### 線を引く
@@ -2602,7 +2607,7 @@ canvas.drawLine(Offset(boxX, boxY), Offset(boxNewX, boxNewY), paintX);
 
 - 細かい色の制御がしたいときは Color を paint オブジェクトに投入します
 - 色は 0xffffffff 形式です
-- 最初の ff が 透明度の16進、次が R, G, B です
+- 最初の ff が 不透明度(アルファ値)の16進、次が R, G, B です
 
 ```dart
 paintX.color = Color(cleanUpInt(valueNext));
@@ -2656,7 +2661,7 @@ paintX.color = Color(cleanUpInt(valueNext));
 ## 操作内容の動画を取る
 
 - youtube に公開しておくと googleplayさまの覚えもよくなります
-- (XBOX Game Bar )[https://support.xbox.com/ja-JP/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10]
+- [XBOX Game Bar](https://support.xbox.com/ja-JP/help/games-apps/game-setup-and-play/get-to-know-game-bar-on-windows-10)
 
 
 # 雑にネットワーク設計の図を作る
@@ -2797,7 +2802,7 @@ DateTime now = DateTime.now();
 
 // 文字列変換
   String getDateTime() {
-    return dateTime.toIso8601String();
+    return now.toIso8601String();
   }
 ```
 
@@ -2832,24 +2837,23 @@ DateTime now = DateTime.now();
   - https://pub.dev/packages/flutter_echarts
   - しかし最新バージョンだと flutter の最新バージョンで 
   - null チェックがどーのこーのとかいうエラーが出て使えないとかで、
-  - flutter pub add がきなかったため自分で作りました
+  - flutter pub add ができなかったため自分で作りました
   - 元ネタはこんな感じです
     - https://codezine.jp/article/detail/116
     - こちら Java Applet ですね
     - いまも Applet 使っている人いるのだろうか
   - ともかく Dart に雑に変換したものがこんな感じです
-    ![サンプル0](./3dexample/sample01.png)
-    ![サンプル1](./3dexample/sample02.png)
-    ![サンプル2](./3dexample/sample03.png)
-    ![サンプル2](./3dexample/sample04.png)
-    ![サンプル2](./3dexample/sample05.png)
+    ![サンプル2](./3dexample/sample02.png)
+    ![サンプル3](./3dexample/sample03.png)
+    ![サンプル4](./3dexample/sample04.png)
+    ![サンプル5](./3dexample/sample05.png)
 
   - [コードはこんな感じです](./3dexample/lib/src/my_graph_3d.dart)
   - [こんな感じでうごきます](https://tand0.github.io/Flutter_Example/3dexample_web/index.html)
 
 
 
-## pushudName で引数を付けて渡す
+## pushNamed で引数を付けて渡す
 
 - 使えそうなところはこんなところでしょうか
   - こちらが呼び出し側です
@@ -2885,15 +2889,15 @@ DateTime now = DateTime.now();
   
   ![サンプル11](./3dexample/sample11.png)
   ![サンプル12](./3dexample/sample12.png)
-  ![サンプル12](./3dexample/sample13.png)
+  ![サンプル13](./3dexample/sample13.png)
 
 
 ## みんな大好きラムダ式
   - グラフィック関連は見れば分かるので省略して、
-  - ここでは関数を渡ししているところの説明をします。
+  - ここでは関数渡しをしているところの説明をします。
     - たとえば y=x というグラフがあるとして、それをいちいち一つのクラスにしていたら切りがありません。
-    - そこで、関数を切り出して後から突っ込めれるようにします
-    - たとえば[以下の例では](./3dexample/lib/src/my_select.dart) を簡単に記述できます
+    - そこで、関数を切り出して後から突っ込めるようにします
+    - たとえば[以下の例](./3dexample/lib/src/my_select.dart)では次の内容を簡単に記述できます
       - "2d x=y" というタイトル名
       - x は -10 から 10の範囲で表示
       - y は -10 から 10の範囲で表示
@@ -2915,7 +2919,7 @@ class MyGraphCaller2D extends MyGraphCaller {
 }
 ```
 
- - この [関数渡しを受ける側は](./3dexample/lib/src/my_graph_2d.dart) はこのような感じです
+ - この [関数渡しを受ける側](./3dexample/lib/src/my_graph_2d.dart) はこのような感じです
 ```dart
     for (Caller2D caller2D in myGraphCaller.caller2dList) {
       // ...
@@ -2957,14 +2961,15 @@ class _MyCustomPainter extends CustomPainter {
     return Image.asset('images/1girl.png');
 ```
 
-- ただし ファイルを使うときは [pubspec.yml](./graphic/imave_view/pubspec.yaml) に assets を登録しないといけません
-- 以下の例では ./images 配下を全て assets としてする書き方です
+- ただし ファイルを使うときは [pubspec.yaml](./graphic/imave_view/pubspec.yaml) に assets を登録しないといけません
+- 以下の例では ./images 配下を全て assets として登録する書き方です
 - ファイル単体指定も可能です
 
 ```yaml
   # To add assets to your application, add an assets section, like this:
-  assets:
-    - images/
+  flutter:
+    assets:
+      - images/
 ```
 
 
@@ -3041,7 +3046,7 @@ class _MyCustomPainter extends CustomPainter {
 - 応用編です
   - いろいろ機能が足りていませんが、サンプルとしては十分でしょう
   -  [ToDoListのサーバのコードはここにあります](./graphic/todo_server/todo_server.py)
-  -  [ToDoListのクライアントのコードはここにあります](./graphic/todo_client/lib/main.dart")
+  -  [ToDoListのクライアントのコードはここにあります](./graphic/todo_client/lib/main.dart)
 
 ![ToDoListの画面イメージ](./graphic/todo_server/sample.png)
 
@@ -3089,16 +3094,20 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 ## クリップボードの取得と設定
 
+- どちらも以下の import が必要です
+```dart
+import 'package:flutter/services.dart';
+```
+
 - コピー側
 ```dart
-$ flutter pub add flutter_localizations --sdk=flutter
-$ flutter pub add intl:any
+      await Clipboard.setData(ClipboardData(text: text));
 ```
 
 - ペースト側
 ```dart
-$ flutter pub add flutter_localizations --sdk=flutter
-$ flutter pub add intl:any
+      final clipboard = await Clipboard.getData(Clipboard.kTextPlain);
+      String? copyText = clipboard?.text;
 ```
 
 ## ダイクストラ法による経路選択
@@ -3114,8 +3123,8 @@ $ flutter pub add intl:any
 
 ### アルゴリズムについて
 - アルゴリズムとしては以下のような感じでやっています
-  - 以前保存したクリティカルパスをクリアする
-  - 始点 Node-1 をパスとして「パスのリスト」に積む
+  - 以前保存したサバイバルパスをクリアする
+  - 始点 Node-0 をパスとして「パスのリスト」に積む
   - ここから繰り返し
     - 「パスのリスト」から合計のw= が最小のパスを取り出して「パスのリスト」から消す
     - 取り出した最小のパスの最後の Node-x が終点 Node-7 であるとき
@@ -3126,19 +3135,19 @@ $ flutter pub add intl:any
         - Node-0 から Node-1  , sum w= 1
         - Node-0 から Node-2  , sum w= 7
         - Node-0 から Node-3  , sum w= 2
-      - 具滝的にいうと、例えば 「Node-0からNode-1」の次のパスは以下になります
+      - 具体的にいうと、例えば 「Node-0からNode-1」の次のパスは以下になります
         - Node-0 から Node-1 から Node-4  , sum w= 3
         - Node-0 から Node-1 から Node-5  , sum w= 5
       - このとき、次のパスが自身のパスに含まれるものは除外します
         - 具体的に言うと、例えば「Node-0からNode-1」の次のパスに以下は含まれません
           - Node-0 から Node-1 から Node-0  , sum w= 2
-    - パスのリストの中で、最後の Node-x がある場合は
+    - 「パスのリスト」の中に、最後の Node-x が同じパスが複数ある場合は
       合計のw= が最小のパスを生き残らせ、残りのパスは「パスのリスト」から消します
       - 具体的にいうと、例えば以下は後者 sum w=7 のパスが生き残ります
         - Node-0 から Node-2 から Node-6  , sum w= 10
         - Node-0 から Node-3 から Node-6  , sum w= 7 
     - 「パスのリスト」からリストがなくなるか、
-      想定する最大経由する Node-x 数を超えたとき繰り返しをやめます
+      経由する Node-x の数が想定する最大数を超えたとき繰り返しをやめます
   - サバイバルパスが保存されている場合、それが最適な経路です
 
 - 実際やってダメだったケースとしてはこんな感じでした
@@ -3150,7 +3159,7 @@ $ flutter pub add intl:any
 ![スライダーのGUIイメージ](./graphic/dijkstra/slider.png)
 
 - こんな感じでリンクの重みづけをするときにスライダーを使ってみました
-- 0を指定するとNode-x を削除するようにしています
+- 0を指定するとリンクを削除するようにしています
 
 ```dart
 class MyItemDialog extends StatefulWidget {
@@ -3239,22 +3248,22 @@ class _MyItemDialog extends State<MyItemDialog> {
 ```
 
 
-## NovelAI REST API を Fluuter で画像表示
+# NovelAI REST API を Flutter で画像表示
 
 https://github.com/Tand0/Flutter_Example/assets/17945245/0a6f6b82-c096-490e-be3d-740f1d86248b
 
 - 最近は ChatGPT が流行りですが ChatGPT REST API と Flutter を接続する記事は結構出てきます
 - ところで NovelAI も REST API を持っているので
-  こちらも Flutter 接続する記事があるだろうと思って探したら無かったので作りました
+  こちらも Flutter と接続する記事があるだろうと思って探したら無かったので作りました
 
 - ポイントとしては以下あたりでしょうか。
   - ログイン時に blake2b を使う必要がある。[このあたりのソース](./mynai/lib/wrapper/for_blake2b.dart)
   - ログイン時に argon2 を使う必要がある。[このあたりのソース](./mynai/lib/wrapper/for_argon2.dart)
-  - 画像は zip で渡させるので解凍する必要がある。[このあたりのソース](./mynai/lib/wrapper/mynai_client_wrapper.dart)
+  - 画像は zip で渡されるので解凍する必要がある。[このあたりのソース](./mynai/lib/wrapper/mynai_client_wrapper.dart)
 
 - blake2b がうまく行かなくて [github のライブラリ作成者の人に修正お願いしたりした](https://github.com/riclava/blake2b/issues/8)
   ので本当にやっている人は少なさそうです。
-  - 逆にいうとフロンティア状態。サブスクスク作ってログイン代行を行い、中間マージン取れば結構儲かりそう？？？
+  - 逆にいうとフロンティア状態。サブスク作ってログイン代行を行い、中間マージン取れば結構儲かりそう？？？
   - やりたい人はテキトーにコード持って行ってください。 MIT License です。
 - https 呼び出しは基本ライブラリを直呼び出しです。
   OpenAPI を使うことも考えましたが 現時点では dart 版は変換戻りとかまだまだバギーで無理でした。2023/11/25
