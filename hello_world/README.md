@@ -1,6 +1,6 @@
-# hello_wold
+# hello_world
 
-Hello wold project.
+Hello world project.
 
 ## Getting Started
 

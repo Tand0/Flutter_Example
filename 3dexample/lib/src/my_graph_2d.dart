@@ -70,7 +70,7 @@ class _MyCustomPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
       text: const TextSpan(
         style: sampleTextStyle,
-        text: 'musure text len',
+        text: 'measure text len',
       ),
     )..layout();
 

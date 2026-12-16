@@ -66,7 +66,7 @@ class LeastSquares {
     }
   }
 
-  double retrunXtoY(double px) {
+  double returnXtoY(double px) {
     double py = 0.0;
     for (int k = 0; k < b.length; k++) {
       py += b[k] * pow(px, k);
@@ -122,7 +122,7 @@ class MyChart extends StatelessWidget {
       List<FlSpot> flspot = [];
       double px = xMin;
       while (px <= xMax) {
-        double py = obj.retrunXtoY(px);
+        double py = obj.returnXtoY(px);
         flspot.add(FlSpot(px, py));
         px += xStep;
       }

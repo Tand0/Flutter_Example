@@ -1885,7 +1885,7 @@ import 'package:openapi/api.dart' as openapi;
         openapi.DefaultApi defaultApi = openapi.DefaultApi(defaultApiClient);
 
         openapi.Token? result = await defaultApi.loginForAccessTokenTokenPost(
-            userName, userCommuinity);
+            userName, userCommunity);
         //
         if (result == null) {
           throw openapi.ApiException(422, "Login failed");
@@ -2047,8 +2047,8 @@ flutter pub add url_launcher
                     },
                     body:
                         "grant_type=&username=root&password=root&scope=&client_id=&client_secret=");
-                Map<String, dynamic> responceBody = json.decode(response.body);
-                String accessToken = responceBody["access_token"];
+                Map<String, dynamic> responseBody = json.decode(response.body);
+                String accessToken = responseBody["access_token"];
                 //
                 print(accessToken);
               } catch (e) {
@@ -2154,7 +2154,7 @@ class LeastSquares():
         for k, a_one in enumerate(a):
             self.b.append(a_one[len(a_one) - 1])
 
-    def retrun_x_to_y(self, px):
+    def return_x_to_y(self, px):
         """return py"""
         py = 0
         for k, b_one in enumerate(self.b):
@@ -2218,7 +2218,7 @@ class LeastSquares {
     }
   }
 
-  double retrunXtoY(double px) {
+  double returnXtoY(double px) {
     double py = 0.0;
     for (int k = 0; k < b.length; k++) {
       py += b[k] * pow(px, k);
@@ -2344,8 +2344,8 @@ flutter:
 ```dart
   static Future<Map?> getUrl() async {
     String loadIP = await rootBundle.loadString('./ip.json');
-    ipAdressData = json.decode(loadIP);
-    return ipAdressData;
+    ipAddressData = json.decode(loadIP);
+    return ipAddressData;
   }
 
   @override
@@ -2517,7 +2517,7 @@ realX = pow(10.0, realX / 10.0) as double;
       textDirection: TextDirection.ltr,
       text: const TextSpan(
         style: sampleTextStyle,
-        text: 'musure text len',
+        text: 'measure text len',
       ),
     )..layout();
     text.paint(canvas, Offset(textX, textY));
@@ -3193,7 +3193,7 @@ class _MyItemDialog extends State<MyItemDialog> {
       actions: <Widget>[
         Align(
           alignment: Alignment.topCenter,
-          child: Text("widget=${_number.toInt()}"),
+          child: Text("weight=${_number.toInt()}"),
         ),
         Align(
             alignment: Alignment.topCenter,

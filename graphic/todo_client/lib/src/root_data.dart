@@ -43,7 +43,7 @@ class RootData with ChangeNotifier {
   }
 
   String userName = "bob";
-  String userCommuinity = "";
+  String userCommunity = "";
   List<String> otherUserNameList = [];
   bool isOffline = false;
   DateTime focused = DateTime.now();
@@ -67,7 +67,7 @@ class RootData with ChangeNotifier {
         openapi.DefaultApi defaultApi = openapi.DefaultApi(defaultApiClient);
 
         openapi.Token? result = await defaultApi.loginForAccessTokenTokenPost(
-            userName, userCommuinity);
+            userName, userCommunity);
         //
         if (result == null) {
           throw openapi.ApiException(422, "Login failed");

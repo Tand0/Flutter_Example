@@ -13,12 +13,12 @@ class StorageManagementService {
   static const String localStorageKey = "graphic_client_url_data";
   static const String localStorageKeyUrl = "graphic_client_url";
 
-  static Future<Object?> getLocalStrageJson() async {
+  static Future<Object?> getLocalStorageJson() async {
     String? jsonText = await getLocalStorage();
     return json.decode(jsonText!);
   }
 
-  static Future<void> setLocalStrageJson(var message) async {
+  static Future<void> setLocalStorageJson(var message) async {
     await setLocalStorage(jsonEncode(message));
   }
 
@@ -42,7 +42,7 @@ class StorageManagementService {
     return localStorage.getString(localStorageKeyUrl);
   }
 
-  static Future<Object?> getHttpStrage(String urlString) async {
+  static Future<Object?> getHttpStorage(String urlString) async {
     Uri url = Uri.parse("$urlString/items");
     print("set" + url.toString());
     Response response = await http.get(url, headers: {
@@ -57,7 +57,7 @@ class StorageManagementService {
     return json.decode(response.body);
   }
 
-  static Future<void> setHttpStrage(String urlString, var body) async {
+  static Future<void> setHttpStorage(String urlString, var body) async {
     Uri url = Uri.parse("$urlString/items");
     print("set" + url.toString());
     Response result = await http
@@ -91,7 +91,7 @@ class MySave extends StatefulWidget {
 }
 
 class _MySave extends State<MySave> {
-  static Map? ipAdressData;
+  static Map? ipAddressData;
 
   static List<String> item = [
     "Local save",
@@ -102,8 +102,8 @@ class _MySave extends State<MySave> {
 
   static Future<Map?> getUrl() async {
     String loadIP = await rootBundle.loadString('./ip.json');
-    ipAdressData = json.decode(loadIP);
-    return ipAdressData;
+    ipAddressData = json.decode(loadIP);
+    return ipAddressData;
   }
 
   @override
@@ -125,10 +125,10 @@ class _MySave extends State<MySave> {
     try {
       switch (index) {
         case 0:
-          await StorageManagementService.setLocalStrageJson(rootData.lists);
+          await StorageManagementService.setLocalStorageJson(rootData.lists);
           break;
         case 1:
-          Object? obj = await StorageManagementService.getLocalStrageJson();
+          Object? obj = await StorageManagementService.getLocalStorageJson();
           rootData.clearList();
           if ((obj != null) && (obj is Map)) {
             obj.forEach((key, value) {
@@ -137,12 +137,12 @@ class _MySave extends State<MySave> {
           }
           break;
         case 2:
-          await StorageManagementService.setHttpStrage(
+          await StorageManagementService.setHttpStorage(
               urlString!, rootData.lists);
           break;
         case 3:
           Object? obj =
-              await StorageManagementService.getHttpStrage(urlString!);
+              await StorageManagementService.getHttpStorage(urlString!);
           if ((obj != null) && (obj is Map)) {
             rootData.clearList();
             obj.forEach((key, value) {
@@ -171,8 +171,8 @@ class _MySave extends State<MySave> {
   @override
   Widget build(BuildContext context) {
     final RootData rootData = Provider.of<RootData>(context, listen: true);
-    if (ipAdressData != null) {
-      urlString = ipAdressData?['url'];
+    if (ipAddressData != null) {
+      urlString = ipAddressData?['url'];
     } else {
       urlString = "http://127.0.0.1:3001";
     }

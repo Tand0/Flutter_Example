@@ -36,8 +36,8 @@ class MyApp extends StatelessWidget {
                     },
                     body:
                         "grant_type=&username=root&password=root&scope=&client_id=&client_secret=");
-                Map<String, dynamic> responceBody = json.decode(response.body);
-                String accessToken = responceBody["access_token"];
+                Map<String, dynamic> responseBody = json.decode(response.body);
+                String accessToken = responseBody["access_token"];
                 //
                 print(accessToken);
               } catch (e) {

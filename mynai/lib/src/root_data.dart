@@ -86,13 +86,13 @@ class RootData with ChangeNotifier {
     _response = x;
   }
 
-  MyNAIClientWraper? wapper;
+  MyNAIClientWrapper? wrapper;
   void startLogin(BuildContext context, RootData rootData, String userName,
-      String userCommuinity) {
+      String userCommunity) {
     Future(() async {
       try {
-        wapper = MyNAIClientWraper();
-        await wapper!.loginWrapper(userName, userCommuinity);
+        wrapper = MyNAIClientWrapper();
+        await wrapper!.loginWrapper(userName, userCommunity);
         //
         if (!context.mounted) return;
         rootData.pushNamed(context, MySelect.callName,
@@ -109,12 +109,12 @@ class RootData with ChangeNotifier {
     setResponse("Unkown commommand");
     Future(() async {
       try {
-        if (wapper == null) {
-          throw Exception("wapper != null");
+        if (wrapper == null) {
+          throw Exception("wrapper == null");
         }
         switch (title) {
           case subscription:
-            String res = await wapper!.userSubscriptionWrapper();
+            String res = await wrapper!.userSubscriptionWrapper();
             var jsonDict = json.decode(res);
             String jsonText =
                 const JsonEncoder.withIndent('    ').convert(jsonDict);
@@ -131,14 +131,14 @@ class RootData with ChangeNotifier {
               prompt = jsonData["prompt"];
             }
             String res =
-                await wapper!.aiGenerateImageSuggestTagsWrapper(model, prompt);
+                await wrapper!.aiGenerateImageSuggestTagsWrapper(model, prompt);
             var jsonDict = json.decode(res);
             jsonText = const JsonEncoder.withIndent('    ').convert(jsonDict);
             setResponse(jsonText);
             break;
           case genearteImage:
             var body = json.decode(jsonText);
-            Image res = await wapper!.aiGenerateImageWrapper(body);
+            Image res = await wrapper!.aiGenerateImageWrapper(body);
             setResponse(res);
             break;
           default:
@@ -155,5 +155,5 @@ class RootData with ChangeNotifier {
   }
 
   String userName = "";
-  String userCommuinity = "";
+  String userCommunity = "";
 }

@@ -117,13 +117,13 @@ class _MyCustomPainter extends CustomPainter {
   }
 
   void delete(data.Box box) {
-    rootData.deleteComponet(box);
+    rootData.deleteComponent(box);
   }
 
-  void past() {
+  void paste() {
     String name = "Node-${rootData.getComponent().length}";
     data.Box myBox = data.Box(myCanvas.xPoint, myCanvas.yPoint, name);
-    rootData.createComponet(myBox);
+    rootData.createComponent(myBox);
     //
     select(myBox);
   }
@@ -166,7 +166,7 @@ class _MyCustomPainter extends CustomPainter {
       myCanvas.xPoint = dx;
       myCanvas.yPoint = dy;
       myCanvas.menuItemList = [
-        MenuItem("Paste", dx, dy, () => past()),
+        MenuItem("Paste", dx, dy, () => paste()),
       ];
     }
   }
@@ -366,7 +366,7 @@ class _MyItemDialog extends State<MyItemDialog> {
       actions: <Widget>[
         Align(
           alignment: Alignment.topCenter,
-          child: Text("widget=${_number.toInt()}"),
+          child: Text("weight=${_number.toInt()}"),
         ),
         Align(
             alignment: Alignment.topCenter,

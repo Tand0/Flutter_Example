@@ -43,7 +43,7 @@ class LeastSquares():
         for k, a_one in enumerate(a):
             self.b.append(a_one[len(a_one) - 1])
 
-    def retrun_x_to_y(self, px):
+    def return_x_to_y(self, px):
         """return py"""
         py = 0
         for k, b_one in enumerate(self.b):
@@ -66,7 +66,7 @@ def main():
         y_list = []
         while (px <= x_max):
             x_list.append(px)
-            p = obj.retrun_x_to_y(px)
+            p = obj.return_x_to_y(px)
             y_list.append(p)
             px += x_step
         x_b = np.array(x_list)

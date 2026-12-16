@@ -277,7 +277,7 @@ class _MyCustomPainter extends CustomPainter {
       textDirection: TextDirection.ltr,
       text: const TextSpan(
         style: sampleTextStyle,
-        text: 'musure text len',
+        text: 'measure text len',
       ),
     )..layout();
 
@@ -570,7 +570,7 @@ class _MyCustomPainter extends CustomPainter {
           double realX = getBoxXToRealX(boxX);
           double realY;
           try {
-            realY = calc.retrunXtoY(realX);
+            realY = calc.returnXtoY(realX);
           } catch (e) {
             continue;
           }
@@ -689,7 +689,7 @@ class LeastSquares {
     }
   }
 
-  double retrunXtoY(double px) {
+  double returnXtoY(double px) {
     double py = 0.0;
     for (int k = 0; k < b.length; k++) {
       py += b[k] * pow(px, k);

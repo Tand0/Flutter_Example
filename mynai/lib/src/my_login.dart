@@ -43,9 +43,9 @@ class MyLogin extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   String userName = _editingController.text;
-                  String userCommuinity = _passController.text;
+                  String userCommunity = _passController.text;
                   rootData.startLogin(
-                      context, rootData, userName, userCommuinity);
+                      context, rootData, userName, userCommunity);
                 },
                 style: ElevatedButton.styleFrom(backgroundColor: Colors.pink),
                 child: const Text('ENTER'),

@@ -46,7 +46,7 @@ class MyLogin extends StatelessWidget {
               ElevatedButton(
                 onPressed: () {
                   rootData.userName = _editingController.text;
-                  rootData.userCommuinity = _passController.text;
+                  rootData.userCommunity = _passController.text;
                   rootData.startLogin(
                       () => rootData.pushNamed(context, MyTodo.callName,
                           (BuildContext context) => const MyTodo(), null),

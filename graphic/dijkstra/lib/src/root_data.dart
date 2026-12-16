@@ -92,7 +92,7 @@ class RootData with ChangeNotifier {
     Navigator.of(context).pushNamed(callName);
   }
 
-  Map<String, dynamic> baseMAp = {};
+  Map<String, dynamic> baseMap = {};
 
   void changedData() {
     super.notifyListeners();
@@ -110,16 +110,16 @@ class RootData with ChangeNotifier {
   }
 
   Map<String, dynamic> getComponent() {
-    if (!baseMAp.containsKey("component")) {
-      baseMAp["component"] = <String, dynamic>{};
+    if (!baseMap.containsKey("component")) {
+      baseMap["component"] = <String, dynamic>{};
     }
-    return baseMAp["component"];
+    return baseMap["component"];
   }
 
-  void createComponet(Object object) {
+  void createComponent(Object object) {
     while (true) {
       String str = generateRandomString();
-      if (baseMAp.containsKey(str)) {
+      if (baseMap.containsKey(str)) {
         continue;
       }
       getComponent()[str] = object;
@@ -127,7 +127,7 @@ class RootData with ChangeNotifier {
     }
   }
 
-  String? findComponet(Object object) {
+  String? findComponent(Object object) {
     String? targetKey;
     for (String key in getComponent().keys) {
       var value = getComponent()[key];
@@ -139,8 +139,8 @@ class RootData with ChangeNotifier {
     return targetKey;
   }
 
-  void deleteComponet(Object object) {
-    String? targetKey = findComponet(object);
+  void deleteComponent(Object object) {
+    String? targetKey = findComponent(object);
     if (targetKey == null) {
       return;
     }
@@ -170,8 +170,8 @@ class RootData with ChangeNotifier {
     if (aToZ == zToA) {
       return;
     }
-    String? a = findComponet(aToZ);
-    String? z = findComponet(zToA);
+    String? a = findComponent(aToZ);
+    String? z = findComponent(zToA);
     if ((a == null) || (z == null) || (a == z)) {
       return;
     }
@@ -189,13 +189,13 @@ class RootData with ChangeNotifier {
     if (hitLink != null) {
       if (weight == 0) {
         // this is delete
-        deleteComponet(hitLink);
+        deleteComponent(hitLink);
       } else {
         hitLink.weight = weight;
       }
     } else {
       Link link = Link(a, z, weight);
-      createComponet(link);
+      createComponent(link);
     }
   }
 
@@ -269,7 +269,7 @@ class RootData with ChangeNotifier {
 
   List<NextHop> getNextHopList(Box latest) {
     List<NextHop> nextHopList = [];
-    String? oldId = findComponet(latest);
+    String? oldId = findComponent(latest);
     if (oldId == null) {
       return nextHopList;
     }

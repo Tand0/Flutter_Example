@@ -171,7 +171,7 @@ class _MyCustomPainter extends CustomPainter {
     });
   }
 
-  void past(DateTime selectDateTime, List? event, MenuItem item,
+  void paste(DateTime selectDateTime, List? event, MenuItem item,
       MyTodoCallback back) {
     Future(() async {
       final clipboard = await Clipboard.getData(Clipboard.kTextPlain);
@@ -239,7 +239,7 @@ class _MyCustomPainter extends CustomPainter {
       if (flag) {
         rootData.menuItemList = [
           MenuItem("Paste", dx, dx + 1, dy, dy + 1, selectDateTime, null,
-              (p1, p2, p3, p4) => past(p1, null, p3, p4), callBack),
+              (p1, p2, p3, p4) => paste(p1, null, p3, p4), callBack),
         ];
       }
     }

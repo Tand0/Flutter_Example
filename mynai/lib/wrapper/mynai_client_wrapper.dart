@@ -19,10 +19,10 @@ class MyNAIException implements Exception {
   }
 }
 
-class MyNAIClientWraper {
+class MyNAIClientWrapper {
   String baseURL;
 
-  MyNAIClientWraper({this.baseURL = "https://api.novelai.net"});
+  MyNAIClientWrapper({this.baseURL = "https://api.novelai.net"});
 
   void setBaseURL(String url) {
     baseURL = url;
