@@ -6,6 +6,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text("hello world");
+    return const MaterialApp(home: Text("hello world"));
   }
 }

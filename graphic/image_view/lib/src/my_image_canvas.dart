@@ -55,7 +55,7 @@ class _MyImageCanvasAsset extends State<MyImageCanvasAsset> {
             )),
         body: FutureBuilder<MyImages>(
             future: _loadImage("images/1girl.png",
-                "https://raw.githubusercontent.com/Tand0/Flutter_Example/main/graphic/imave_view/images/1girl.png"),
+                "https://raw.githubusercontent.com/Tand0/Flutter_Example/main/graphic/image_view/images/1girl.png"),
             builder: (BuildContext context, AsyncSnapshot<MyImages> snapshot) {
               switch (snapshot.connectionState) {
                 case ConnectionState.waiting:

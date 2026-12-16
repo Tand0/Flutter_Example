@@ -8,7 +8,7 @@
 
 - ちなみに犯行動機です。
 
-![この資料を作ろうと思ったきっかけ](./img/requrement.png)
+![この資料を作ろうと思ったきっかけ](./img/requirement.png)
 
 ## 目次
 
@@ -884,7 +884,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Text("hello world");
+    return const MaterialApp(home: Text("hello world"));
   }
 }
 ```
@@ -1497,7 +1497,7 @@ INFO:     Started reloader process [40649] using WatchFiles
 
 - hello world がこんな感じで見えます
   - http://192.168.1.2:3002/
-![Fast API Hello World](./img/FastApiHellWorld.png)
+![Fast API Hello World](./img/FastApiHelloWorld.png)
 
 
 ## IP が違うとこんなエラーが出る
@@ -1506,8 +1506,8 @@ INFO:     Started reloader process [40649] using WatchFiles
 - localhost とかにすると IPv6のポートだけ開くので IPv4で開きたいときは 127.0.0.1 にしましょう
 
 ```shell
-D:\gitwork\Flutter\Flutter_Example\FastAPIHellWorld>python3 hello.py
-INFO:     Will watch for changes in these directories: ['D:\\gitwork\\Flutter\\Flutter_Example\\FastAPIHellWorld']
+D:\gitwork\Flutter\Flutter_Example\FastAPIHelloWorld>python3 hello.py
+INFO:     Will watch for changes in these directories: ['D:\\gitwork\\Flutter\\Flutter_Example\\FastAPIHelloWorld']
 ERROR:    [WinError 10049] 要求したアドレスのコンテキストが無効です。
 ```
 
@@ -1574,7 +1574,7 @@ if __name__ == "__main__":
 
 - 結果
 ``` shell
-D:\gitwork\Flutter\Flutter_Example\FastAPIHellWorld>python3 hello_client_get.py
+D:\gitwork\Flutter\Flutter_Example\FastAPIHelloWorld>python3 hello_client_get.py
 {'_content': b'{"hello":"world"}',
  '_content_consumed': True,
  '_next': None,
@@ -1590,7 +1590,7 @@ D:\gitwork\Flutter\Flutter_Example\FastAPIHellWorld>python3 hello_client_get.py
  'status_code': 200,
  'url': 'http://192.168.1.1:3001/item'}
 
-D:\gitwork\Flutter\Flutter_Example\FastAPIHellWorld>
+D:\gitwork\Flutter\Flutter_Example\FastAPIHelloWorld>
 ```
 
 
@@ -1734,7 +1734,7 @@ HTMLResponse -- HTML を返す
 ## OAuth2 と パラメータ渡し
 
 - OAuth2で書かれていることをこなした後に普通にパラメータを渡せばよい
-- [OAuth2サンプルコードはここにあります](./FastAPIOAuth2/hellpoauth2.py)
+- [OAuth2サンプルコードはここにあります](./FastAPIOAuth2/hello_oauth2.py)
 
 ```python
 @app.put("/item/{item_id}")
@@ -2253,7 +2253,7 @@ $ flutter build web --base-href /Flutter_Example/calc_web/
   - build/web にある index.html を開きます
   - head の base タグで確認してください
 ```
-  <base href="https://tand0.github.io/Flutter_Example/calc_web/">
+  <base href="/Flutter_Example/calc_web/">
 ```
 
 
@@ -2950,18 +2950,18 @@ class _MyCustomPainter extends CustomPainter {
 
 - Flutter に画像を表示しましょう
 
-![Flutter に画像を表示しましょう](./graphic/imave_view/sample.png)
+![Flutter に画像を表示しましょう](./graphic/image_view/sample.png)
 
 
 ## Widget として Flutter 作成フォルダにあるファイル--いわゆるasset--から表示する
 
 
-- [こんな感じです](./graphic/imave_view/lib/src/my_image_asset.dart)
+- [こんな感じです](./graphic/image_view/lib/src/my_image_asset.dart)
 ```dart
     return Image.asset('images/1girl.png');
 ```
 
-- ただし ファイルを使うときは [pubspec.yaml](./graphic/imave_view/pubspec.yaml) に assets を登録しないといけません
+- ただし ファイルを使うときは [pubspec.yaml](./graphic/image_view/pubspec.yaml) に assets を登録しないといけません
 - 以下の例では ./images 配下を全て assets として登録する書き方です
 - ファイル単体指定も可能です
 
@@ -2975,7 +2975,7 @@ class _MyCustomPainter extends CustomPainter {
 
 ## Widget として web経由で表示する
 
-- [こんな感じです](./graphic/imave_view/lib/src/my_image_web.dart)
+- [こんな感じです](./graphic/image_view/lib/src/my_image_web.dart)
 
 ```dart
     return Image.network(
@@ -2983,7 +2983,7 @@ class _MyCustomPainter extends CustomPainter {
 ```
 
 ## Canvas に画像を表示する
-- [こんな感じです](./graphic/imave_view/lib/src/my_image_canvas.dart)
+- [こんな感じです](./graphic/image_view/lib/src/my_image_canvas.dart)
  - 上の例が asset を使う例で、下の例が web経由を使う例です
  - これらのデータが集まったら MyImages というクラスに集約して返します
 ```dart
@@ -3017,7 +3017,7 @@ class _MyCustomPainter extends CustomPainter {
 ```dart
         body: FutureBuilder<MyImages>(
             future: _loadImage("images/1girl.png",
-                "https://raw.githubusercontent.com/Tand0/Flutter_Example/main/graphic/imave_view/images/1girl.png"),
+                "https://raw.githubusercontent.com/Tand0/Flutter_Example/main/graphic/image_view/images/1girl.png"),
             builder: (BuildContext context, AsyncSnapshot<MyImages> snapshot) {
               switch (snapshot.connectionState) {
                 case ConnectionState.waiting:
