@@ -134,3 +134,6 @@ app.*.symbols
 !/dev/ci/**/Gemfile.lock
 !.vscode/settings.json
 
+
+# 書籍 (docx / EPUB / PDF などの生成物と生成スクリプト)
+/books/
